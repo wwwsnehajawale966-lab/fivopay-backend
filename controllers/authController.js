@@ -64,8 +64,12 @@ export const login = async (req, res) => {
       }
     });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: 'Server error during login' });
+    console.error('LOGIN ERROR:', error);
+    res.status(500).json({ 
+      message: 'Server error during login', 
+      error: error.message,
+      stack: process.env.NODE_ENV === 'development' ? error.stack : undefined
+    });
   }
 };
 
